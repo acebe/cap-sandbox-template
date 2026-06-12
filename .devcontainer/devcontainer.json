@@ -1,0 +1,34 @@
+{
+  "name": "SAP CAP Sandbox",
+
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+
+  "remoteUser": "node",
+
+  "workspaceFolder": "/workspaces/cap-sandbox",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "SAPSE.vscode-cds",
+        "dbaeumer.vscode-eslint",
+        "EditorConfig.EditorConfig",
+        "humao.rest-client",
+        "qwtel.sqlite-viewer"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "files.eol": "\n",
+        "editor.formatOnSave": true,
+        "eslint.validate": [
+          "javascript",
+          "typescript"
+        ]
+      }
+    }
+  },
+
+  "postCreateCommand": "node --version && npm --version && cds version"
+}
