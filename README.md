@@ -198,7 +198,7 @@ my-cap-sandbox
 company-cap-sandbox
 ```
 
-Clone your newly created repository:
+Clone your newly created repository into any folder you prefer:
 
 ```bash
 cd ~/Developer
@@ -207,11 +207,21 @@ cd cap-sandbox
 code .
 ```
 
+Another example:
+
+```bash
+mkdir -p ~/Developer/sdev/cap
+cd ~/Developer/sdev/cap
+git clone git@github.com:<your-user>/<your-new-repo>.git sandbox
+cd sandbox
+code .
+```
+
 ### Option B: Clone Directly
 
 ```bash
 cd ~/Developer
-git clone git@github.com:acebe/cap-sandbox-template.git cap-sandbox
+git clone git@github.com-acebe:acebe/cap-sandbox-template.git cap-sandbox
 cd cap-sandbox
 code .
 ```
@@ -284,6 +294,36 @@ humao.rest-client
 qwtel.sqlite-viewer
 ```
 
+### Why is `workspaceFolder` not defined?
+
+This template intentionally does not define a hardcoded `workspaceFolder`.
+
+Developers may clone the repository into different folders, for example:
+
+```text
+~/Developer/cap-sandbox
+~/Developer/sdev/cap/sandbox
+~/Projects/cap-lab
+```
+
+If `workspaceFolder` is hardcoded, the Dev Container may try to open a path that does not match the actual cloned folder name inside the container.
+
+Therefore, this template lets VS Code Dev Containers use the default mounted workspace folder automatically.
+
+As a result, commands in this README use **relative paths** such as:
+
+```bash
+cd projects/bookshop-js
+```
+
+instead of hardcoded container paths such as:
+
+```bash
+cd projects/bookshop-js
+```
+
+This makes the template portable and safe to clone under any folder name.
+
 ### Why no fixed ports are defined?
 
 The template intentionally does not define fixed `forwardPorts`.
@@ -294,10 +334,10 @@ VS Code can auto-forward ports when a running process exposes them. When running
 
 ## 9. Run the JavaScript Sample Project
 
-Inside the Dev Container terminal:
+Inside the Dev Container terminal, from the workspace root:
 
 ```bash
-cd /workspaces/cap-sandbox-template/projects/bookshop-js
+cd projects/bookshop-js
 npm install
 cds watch --port 4004
 ```
@@ -314,22 +354,16 @@ Example endpoint:
 http://localhost:4004/odata/v4/catalog/Books
 ```
 
-If your local folder is named `cap-sandbox` instead of `cap-sandbox-template`, use:
-
-```bash
-cd /workspaces/cap-sandbox/projects/bookshop-js
-npm install
-cds watch --port 4004
-```
-
 ---
 
 ## 10. Run the TypeScript Sample Project
 
-Open a second terminal inside the same Dev Container:
+Open a second terminal inside the same Dev Container.
+
+From the workspace root:
 
 ```bash
-cd /workspaces/cap-sandbox-template/projects/bookshop-ts
+cd projects/bookshop-ts
 npm install
 npm add @cap-js/cds-types
 cds watch --port 4005
@@ -347,15 +381,6 @@ Example endpoint:
 http://localhost:4005/odata/v4/catalog/Books
 ```
 
-If your local folder is named `cap-sandbox` instead of `cap-sandbox-template`, use:
-
-```bash
-cd /workspaces/cap-sandbox/projects/bookshop-ts
-npm install
-npm add @cap-js/cds-types
-cds watch --port 4005
-```
-
 ---
 
 ## 11. Running Multiple CAP Projects at the Same Time
@@ -367,14 +392,14 @@ Example:
 ### Terminal 1
 
 ```bash
-cd /workspaces/cap-sandbox-template/projects/bookshop-js
+cd projects/bookshop-js
 cds watch --port 4004
 ```
 
 ### Terminal 2
 
 ```bash
-cd /workspaces/cap-sandbox-template/projects/bookshop-ts
+cd projects/bookshop-ts
 cds watch --port 4005
 ```
 
@@ -386,8 +411,10 @@ This allows both applications to run in the same shared Dev Container.
 
 ### JavaScript CAP project
 
+From the workspace root:
+
 ```bash
-cd /workspaces/cap-sandbox-template/projects
+cd projects
 cds init my-app-js --nodejs
 cd my-app-js
 cds add sample
@@ -397,8 +424,10 @@ cds watch --port 4006
 
 ### TypeScript CAP project
 
+From the workspace root:
+
 ```bash
-cd /workspaces/cap-sandbox-template/projects
+cd projects
 cds init my-app-ts --nodejs --add typescript,sample
 cd my-app-ts
 npm install
@@ -526,4 +555,5 @@ This template provides a clean and reusable SAP CAP sandbox environment:
 - VS Code opens the repository inside the Dev Container.
 - JavaScript and TypeScript CAP sample projects are included.
 - Multiple CAP projects can run at the same time by using different ports.
+- The template is portable because it does not hardcode `workspaceFolder`.
 - Productive CAP projects remain isolated in their own repositories.

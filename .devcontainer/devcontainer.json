@@ -7,8 +7,6 @@
 
   "remoteUser": "node",
 
-  "workspaceFolder": "/workspaces/cap-sandbox",
-
   "customizations": {
     "vscode": {
       "extensions": [
