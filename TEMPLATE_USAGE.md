@@ -1,6 +1,6 @@
 # How to Use the CAP Sandbox Template
 
-This guide explains how to use the **CAP Sandbox Template** to create a local SAP CAP development sandbox with Visual Studio Code, Dev Containers, Docker Desktop, JavaScript, and TypeScript sample projects.
+This guide explains how to use the **CAP Sandbox Template** to create a local SAP CAP development sandbox with Visual Studio Code, Dev Containers, Docker Desktop, JavaScript, and TypeScript sample apps.
 
 Template repository:
 
@@ -18,8 +18,8 @@ Use this template when you want a ready-to-use local CAP development environment
 - Visual Studio Code
 - Docker Desktop
 - VS Code Dev Containers
-- JavaScript CAP sample project
-- TypeScript CAP sample project
+- JavaScript CAP sample app
+- TypeScript CAP sample app
 - CAP tooling installed inside the Dev Container
 - No Node.js or CAP tooling installed directly on the host
 
@@ -29,7 +29,7 @@ This template is suitable for:
 - Testing CAP development tooling
 - Creating a personal CAP sandbox
 - Creating an internal team sandbox baseline
-- Quickly validating JavaScript and TypeScript CAP project setup
+- Quickly validating JavaScript and TypeScript CAP app setup
 
 This template is **not** intended to be a productive CAP application repository.
 
@@ -136,7 +136,7 @@ Recommended approach:
 
    For personal experiments, public or private can be used.
 
-   For company or team sandboxes, private is recommended because the sandbox may later contain internal notes, service configuration, test projects, or company-specific examples.
+   For company or team sandboxes, private is recommended because the sandbox may later contain internal notes, service configuration, test apps, or company-specific examples.
 
 ---
 
@@ -337,13 +337,13 @@ Developers may clone the repository into different locations, for example:
 Because of this, commands in this document use relative paths from the workspace root:
 
 ```bash
-cd projects/bookshop-js
+cd apps/bookshop-js
 ```
 
 Avoid hardcoding paths such as:
 
 ```bash
-cd /workspaces/cap-sandbox/projects/bookshop-js
+cd /workspaces/cap-sandbox/apps/bookshop-js
 ```
 
 This keeps the template portable and safe to clone under any folder name.
@@ -355,7 +355,7 @@ This keeps the template portable and safe to clone under any folder name.
 Inside the Dev Container terminal, from the workspace root:
 
 ```bash
-cd projects/bookshop-js
+cd apps/bookshop-js
 npm install
 cds watch --port 4004
 ```
@@ -381,7 +381,7 @@ Open a second terminal inside the same Dev Container.
 From the workspace root:
 
 ```bash
-cd projects/bookshop-ts
+cd apps/bookshop-ts
 npm install
 npm add @cap-js/cds-types
 cds watch --port 4005
@@ -403,7 +403,7 @@ http://localhost:4005/odata/v4/catalog/Books
 
 ## 12. Why Different Ports?
 
-Both CAP sample projects run inside the same Dev Container.
+Both CAP sample apps run inside the same Dev Container.
 
 Only one process can use a port at the same time. Therefore:
 
@@ -412,7 +412,7 @@ bookshop-js -> 4004
 bookshop-ts -> 4005
 ```
 
-For additional projects, use additional ports:
+For additional apps, use additional ports:
 
 ```text
 my-app-js -> 4006
@@ -429,12 +429,12 @@ VS Code can auto-forward ports when a running process exposes them.
 
 ---
 
-## 13. Create a New JavaScript CAP Project
+## 13. Create a New JavaScript CAP App
 
 From the workspace root:
 
 ```bash
-cd projects
+cd apps
 cds init my-app-js --nodejs
 cd my-app-js
 cds add sample
@@ -444,12 +444,12 @@ cds watch --port 4006
 
 ---
 
-## 14. Create a New TypeScript CAP Project
+## 14. Create a New TypeScript CAP App
 
 From the workspace root:
 
 ```bash
-cd projects
+cd apps
 cds init my-app-ts --nodejs --add typescript,sample
 cd my-app-ts
 npm install
@@ -466,11 +466,11 @@ Commit:
 ```text
 .devcontainer/
 .vscode/extensions.json
-projects/*/package.json
-projects/*/package-lock.json
-projects/*/db/
-projects/*/srv/
-projects/*/app/
+apps/*/package.json
+apps/*/package-lock.json
+apps/*/db/
+apps/*/srv/
+apps/*/app/
 README.md
 TEMPLATE_USAGE.md
 .gitignore
@@ -497,7 +497,7 @@ service-key*.json
 *.pfx
 ```
 
-The sample projects are included in the template, but their dependencies and generated runtime outputs should not be committed.
+The sample apps are included in the template, but their dependencies and generated runtime outputs should not be committed.
 
 ---
 
@@ -508,7 +508,7 @@ If you created your own repository from this template, it will not automatically
 Recommended approach:
 
 - Use your own sandbox repository for local work.
-- Keep productive CAP projects in their own repositories.
+- Keep productive CAP applications in their own repositories.
 - Check the original template repository manually when you want to adopt improvements.
 - Apply template improvements carefully instead of blindly overwriting your own sandbox.
 
@@ -525,10 +525,10 @@ pwd
 ls
 ```
 
-Then navigate to the project using relative paths:
+Then navigate to the app using relative paths:
 
 ```bash
-cd projects/bookshop-js
+cd apps/bookshop-js
 ```
 
 ### Port already in use
@@ -585,7 +585,7 @@ git config --local user.email "your-email@example.com"
 4. Reopen it in the Dev Container.
 5. Verify the JavaScript sample on port `4004`.
 6. Verify the TypeScript sample on port `4005`.
-7. Add your own CAP experiments below `projects/`.
+7. Add your own CAP experiments below `apps/`.
 8. Keep productive applications outside this sandbox.
 9. Commit only source, configuration, and documentation files.
 10. Do not commit generated files, local databases, secrets, or dependencies.

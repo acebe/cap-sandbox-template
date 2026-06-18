@@ -12,7 +12,7 @@ https://github.com/acebe/cap-sandbox-template
 
 > This repository is intended as a public GitHub template.
 >
-> Developers can use it to quickly create their own CAP sandbox workspace with JavaScript and TypeScript sample projects already included.
+> Developers can use it to quickly create their own CAP sandbox workspace with JavaScript and TypeScript sample apps already included.
 
 ---
 
@@ -25,8 +25,8 @@ The goal of this template is to help developers quickly start a local SAP CAP de
 - VS Code Dev Containers
 - Node.js inside the container
 - SAP CAP tooling inside the container
-- JavaScript CAP sample project
-- TypeScript CAP sample project
+- JavaScript CAP sample app
+- TypeScript CAP sample app
 - A clean separation between sandbox experiments and productive CAP applications
 
 This repository is not intended to be a productive CAP application template. It is a **development environment template**.
@@ -44,7 +44,7 @@ cap-sandbox-template/
   .vscode/
     extensions.json
 
-  projects/
+  apps/
     bookshop-js/
       app/
       db/
@@ -72,33 +72,33 @@ The `.devcontainer` folder belongs to the sandbox root, not to a single CAP proj
 This means:
 
 - One shared development container is used for the sandbox.
-- Multiple CAP projects live below `projects/`.
-- Each CAP project keeps its own `package.json`, `package-lock.json`, dependencies, CDS models, service handlers, and project-specific configuration.
+- Multiple CAP apps live below `apps/`.
+- Each CAP app keeps its own `package.json`, `package-lock.json`, dependencies, CDS models, service handlers, and app-specific configuration.
 - Productive CAP applications should usually keep their own `.devcontainer` configuration inside their own repositories.
 
 ---
 
-## 3. Included Sample Projects
+## 3. Included Sample Apps
 
-This template includes two sample CAP projects so developers can verify the environment immediately after opening the Dev Container.
+This template includes two sample CAP apps so developers can verify the environment immediately after opening the Dev Container.
 
 ### JavaScript sample
 
 ```text
-projects/bookshop-js
+apps/bookshop-js
 ```
 
-This is a JavaScript-based CAP Bookshop sample project.
+This is a JavaScript-based CAP Bookshop sample app.
 
 ### TypeScript sample
 
 ```text
-projects/bookshop-ts
+apps/bookshop-ts
 ```
 
-This is a TypeScript-based CAP Bookshop sample project.
+This is a TypeScript-based CAP Bookshop sample app.
 
-The sample projects are intentionally included in the template so that a developer can quickly check whether the complete environment works.
+The sample apps are intentionally included in the template so that a developer can quickly check whether the complete environment works.
 
 ---
 
@@ -313,13 +313,13 @@ Therefore, this template lets VS Code Dev Containers use the default mounted wor
 As a result, commands in this README use **relative paths** such as:
 
 ```bash
-cd projects/bookshop-js
+cd apps/bookshop-js
 ```
 
 instead of hardcoded container paths such as:
 
 ```bash
-cd projects/bookshop-js
+cd /workspaces/cap-sandbox/apps/bookshop-js
 ```
 
 This makes the template portable and safe to clone under any folder name.
@@ -328,16 +328,16 @@ This makes the template portable and safe to clone under any folder name.
 
 The template intentionally does not define fixed `forwardPorts`.
 
-VS Code can auto-forward ports when a running process exposes them. When running multiple CAP projects at the same time, start each project on a different port.
+VS Code can auto-forward ports when a running process exposes them. When running multiple CAP apps at the same time, start each app on a different port.
 
 ---
 
-## 9. Run the JavaScript Sample Project
+## 9. Run the JavaScript Sample App
 
 Inside the Dev Container terminal, from the workspace root:
 
 ```bash
-cd projects/bookshop-js
+cd apps/bookshop-js
 npm install
 cds watch --port 4004
 ```
@@ -356,14 +356,14 @@ http://localhost:4004/odata/v4/catalog/Books
 
 ---
 
-## 10. Run the TypeScript Sample Project
+## 10. Run the TypeScript Sample App
 
 Open a second terminal inside the same Dev Container.
 
 From the workspace root:
 
 ```bash
-cd projects/bookshop-ts
+cd apps/bookshop-ts
 npm install
 npm add @cap-js/cds-types
 cds watch --port 4005
@@ -383,23 +383,23 @@ http://localhost:4005/odata/v4/catalog/Books
 
 ---
 
-## 11. Running Multiple CAP Projects at the Same Time
+## 11. Running Multiple CAP Apps at the Same Time
 
-Each CAP project must use a different port.
+Each CAP app must use a different port.
 
 Example:
 
 ### Terminal 1
 
 ```bash
-cd projects/bookshop-js
+cd apps/bookshop-js
 cds watch --port 4004
 ```
 
 ### Terminal 2
 
 ```bash
-cd projects/bookshop-ts
+cd apps/bookshop-ts
 cds watch --port 4005
 ```
 
@@ -407,14 +407,14 @@ This allows both applications to run in the same shared Dev Container.
 
 ---
 
-## 12. Create Additional CAP Projects
+## 12. Create Additional CAP Apps
 
-### JavaScript CAP project
+### JavaScript CAP app
 
 From the workspace root:
 
 ```bash
-cd projects
+cd apps
 cds init my-app-js --nodejs
 cd my-app-js
 cds add sample
@@ -422,12 +422,12 @@ npm install
 cds watch --port 4006
 ```
 
-### TypeScript CAP project
+### TypeScript CAP app
 
 From the workspace root:
 
 ```bash
-cd projects
+cd apps
 cds init my-app-ts --nodejs --add typescript,sample
 cd my-app-ts
 npm install
@@ -463,7 +463,7 @@ sqlite3 --version
 | Dev Containers extension | Host | `ms-vscode-remote.remote-containers` | Opens the repository inside a Docker-based development container |
 | Node.js | Container | Node.js 22 base image | Runtime for CAP Node.js applications |
 | Debian Bookworm | Container | From the base image | Stable Linux base for the development environment |
-| npm | Container | Comes with Node.js | Package manager for CAP projects |
+| npm | Container | Comes with Node.js | Package manager for CAP apps |
 | `@sap/cds-dk` | Container | Installed globally | Provides the `cds` CLI |
 | `mbt` | Container | Installed globally | Useful for MTA build scenarios |
 | TypeScript | Container | Installed globally | Enables TypeScript CAP development |
@@ -498,7 +498,7 @@ service-key*.json
 *.key
 ```
 
-Sample projects are included, but their `node_modules` folders and generated runtime outputs are not included.
+Sample apps are included, but their `node_modules` folders and generated runtime outputs are not included.
 
 ---
 
@@ -553,7 +553,7 @@ This template provides a clean and reusable SAP CAP sandbox environment:
 - The macOS host stays clean.
 - Docker Desktop provides the container runtime.
 - VS Code opens the repository inside the Dev Container.
-- JavaScript and TypeScript CAP sample projects are included.
-- Multiple CAP projects can run at the same time by using different ports.
+- JavaScript and TypeScript CAP sample apps are included.
+- Multiple CAP apps can run at the same time by using different ports.
 - The template is portable because it does not hardcode `workspaceFolder`.
-- Productive CAP projects remain isolated in their own repositories.
+- Productive CAP applications remain isolated in their own repositories.
